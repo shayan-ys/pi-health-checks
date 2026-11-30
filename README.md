@@ -29,7 +29,7 @@ flips DOWN if a heartbeat doesn't arrive within the configured grace period.
 | `check-docker-health` | Docker daemon responsive + all containers healthy | No |
 | `check-dmesg-io` | Fresh I/O errors in dmesg since last run (state-dedup) | No |
 | `check-argononed` | Checks `systemctl is-active argononed` (bus-collision-free) | Yes |
-| `check-undervoltage` | `vcgencmd get_throttled` undervoltage bit | Yes |
+| `check-undervoltage` | Fails when the kernel journal logs at least `MAX_EVENTS` (default 10) undervoltage events in `WINDOW_MIN` (default 60) minutes; single dips pass | Yes |
 | `check-fan-thermal` | Alerts when daemon-reported fan state contradicts a hot CPU (temp ≥ `THRESHOLD_C` + duty=0 OR duty ≥ 20%). Recommended Kuma Retries=2. | Yes |
 | `check-thermal-emergency` | Fan-agnostic `THRESHOLD_C` (default 75°C) safety net. Recommended Kuma Retries=1. | No |
 | `check-pi-heartbeat` | Always-UP heartbeat with `ping=<cpu_temp>` for Kuma sparkline | No |
@@ -119,7 +119,7 @@ Kuma and Gatus pushes can run side by side; an unset target is skipped.
 | check-argononed | 5 min | 2 | Fires after 3 consecutive failures (~15 min) |
 | check-fan-thermal | 5 min | 2 | Same; gates on daemon being active |
 | check-thermal-emergency | 5 min | 1 | Fires faster (~10 min); fan-agnostic |
-| check-undervoltage | 5 min | 1 | Existing |
+| check-undervoltage | 5 min | 1 | Frequent dips only; a slow-burn alert, not urgent |
 | check-pi-heartbeat | 5 min | 0 | Sparkline only; Kuma flips DOWN on heartbeat timeout |
 
 ## Verify
